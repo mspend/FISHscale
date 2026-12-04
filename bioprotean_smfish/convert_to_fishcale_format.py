@@ -1,3 +1,5 @@
+# run in bioinformatics environment
+
 import pandas as pd
 import argparse
 from pathlib import Path
