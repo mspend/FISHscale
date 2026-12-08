@@ -266,7 +266,10 @@ class GeneScatter(AxSize):
             else:
                 lw, fs = self._line_font_size(ax)
                 lgnd = plt.legend(loc = 2, frameon=False, fontsize=fs, handletextpad=-0.3)
-                for handle in lgnd.legendHandles:
+                handles = getattr(lgnd, "legend_handles", None)
+                if handles is None:
+                    handles = lgnd.legendHandles
+                for handle in handles:
                     handle.set_sizes([lw*5])
                     plt.setp(lgnd.get_texts(), color='w')
                     
@@ -410,7 +413,10 @@ class MultiGeneScatter(AxSize):
             else:
                 lw, fs = self._line_font_size(ax)
                 lgnd = plt.legend(loc = 2, frameon=False, fontsize=fs)
-                for handle in lgnd.legendHandles:
+                handles = getattr(lgnd, "legend_handles", None)
+                if handles is None:
+                    handles = lgnd.legendHandles
+                for handle in handles:
                     handle.set_sizes([lw*10])
                     plt.setp(lgnd.get_texts(), color='w')  
         if save:
@@ -545,7 +551,10 @@ class AttributeScatter(AxSize):
             else:
                 lw, fs = self._line_font_size(ax)
                 lgnd = plt.legend(loc = 2, frameon=False, fontsize=fs, handletextpad=-0.3)
-                for handle in lgnd.legendHandles:
+                handles = getattr(lgnd, "legend_handles", None)
+                if handles is None:
+                    handles = lgnd.legendHandles
+                for handle in handles:
                     handle.set_sizes([lw*5])
                     plt.setp(lgnd.get_texts(), color='w')
                     
