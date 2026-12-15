@@ -74,6 +74,7 @@ def main(root_path: Path, codebook_path: Path):
         / "big_fish"
         / "results"
         / "all_tiles_2D"
+        / "cells"
     )
 
     # -------------------------------------------------------------------------
